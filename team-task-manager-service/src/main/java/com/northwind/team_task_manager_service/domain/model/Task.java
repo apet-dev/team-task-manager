@@ -26,7 +26,6 @@ public class Task {
     private final Instant createdAt;
     private Instant updatedAt;
 
-
     public Task(TaskId id, String title, String description, Priority priority, Instant deadline, Status status,
                 String assignee, String createdBy, Instant createdAt, Instant updatedAt) {
         this.id = id;
@@ -62,6 +61,12 @@ public class Task {
                 TaskId.generate(), title.trim(), description, priority, deadline,
                 status, assignee, createdBy, now, now
         );
+    }
+
+    public static Task reconstitute(TaskId id, String title, String description, Priority priority, Instant deadline,
+                                       Status status, String assignee, String createdBy,
+                                       Instant createdAt, Instant updatedAt) {
+        return new Task(id, title, description, priority, deadline, status, assignee, createdBy, createdAt, updatedAt);
     }
 
     // ---- Validation ----------------------------------------------------------
@@ -111,77 +116,16 @@ public class Task {
         this.updatedAt = Instant.now();
     }
 
-    public TaskId getId() {
-        return id;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public Priority getPriority() {
-        return priority;
-    }
-
-    public void setPriority(Priority priority) {
-        this.priority = priority;
-    }
-
-    public Instant getDeadline() {
-        return deadline;
-    }
-
-    public void setDeadline(Instant deadline) {
-        this.deadline = deadline;
-    }
-
-    public Status getStatus() {
-        return status;
-    }
-
-    public void setStatus(Status status) {
-        this.status = status;
-    }
-
-    public String getAssignee() {
-        return assignee;
-    }
-
-    public void setAssignee(String assignee) {
-        this.assignee = assignee;
-    }
-
-    public String getCreatedBy() {
-        return createdBy;
-    }
-
-    public void setCreatedBy(String createdBy) {
-        this.createdBy = createdBy;
-    }
-
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
-
-    public Instant getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public void setUpdatedAt(Instant updatedAt) {
-        this.updatedAt = updatedAt;
-    }
+    public TaskId id() { return id; }
+    public String title() { return title; }
+    public String description() { return description; }
+    public Priority priority() { return priority; }
+    public Instant deadline() { return deadline; }
+    public Status status() { return status; }
+    public String assignee() { return assignee; }
+    public String createdBy() { return createdBy; }
+    public Instant createdAt() { return createdAt; }
+    public Instant updatedAt() { return updatedAt; }
 
     @Override
     public boolean equals(Object o) {
