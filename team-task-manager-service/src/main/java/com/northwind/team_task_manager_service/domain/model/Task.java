@@ -112,6 +112,28 @@ public class Task {
         touch();
     }
 
+    public void updatePriority(Priority newPriority) {
+        validatePriority(newPriority);
+        this.priority = newPriority;
+        touch();
+    }
+
+    public void updateDeadline(Instant newDeadline) {
+        this.deadline = newDeadline;
+        touch();
+    }
+
+    public void updateStatus(Status newStatus) {
+        validateStatus(newStatus);
+        this.status = newStatus;
+        touch();
+    }
+
+    public void updateAssignee(String newAssignee) {
+        this.assignee = newAssignee;
+        touch();
+    }
+
     private void touch() {
         this.updatedAt = Instant.now();
     }
