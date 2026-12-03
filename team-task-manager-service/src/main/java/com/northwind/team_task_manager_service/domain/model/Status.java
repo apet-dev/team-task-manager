@@ -22,7 +22,7 @@ public enum Status {
     BLOCKED {
         @Override
         public Set<Status> allowedTransitions() {
-            return Set.of(TODO, IN_PROGRESS, DONE);
+            return Set.of(IN_PROGRESS, DONE);
         }
     },
     DONE {
