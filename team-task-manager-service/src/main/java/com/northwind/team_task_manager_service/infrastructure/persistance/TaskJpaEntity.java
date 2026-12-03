@@ -1,8 +1,9 @@
 package com.northwind.team_task_manager_service.infrastructure.persistance;
 
-import com.northwind.team_task_manager_service.domain.model.Priority;
-import com.northwind.team_task_manager_service.domain.model.Status;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -22,13 +23,13 @@ public class TaskJpaEntity {
     private String description;
 
     @Column(name = "priority", nullable = false, length = 20)
-    private Priority priority;
+    private String priority;
 
     @Column(name = "deadline", nullable = false)
     private Instant deadline;
 
     @Column(name = "status", nullable = false, length = 20)
-    private Status status;
+    private String status;
 
     @Column(name = "assignee", nullable = false)
     private String assignee; // User ID or Name
@@ -49,9 +50,9 @@ public class TaskJpaEntity {
     public TaskJpaEntity(UUID id,
                          String title,
                          String description,
-                         Priority priority,
+                         String priority,
                          Instant deadline,
-                         Status status,
+                         String status,
                          String assignee,
                          String createdBy,
                          Instant createdAt,
@@ -71,76 +72,56 @@ public class TaskJpaEntity {
     public UUID getId() {
         return id;
     }
-
     public void setId(UUID id) {
         this.id = id;
     }
-
     public String getTitle() {
         return title;
     }
-
     public void setTitle(String title) {
         this.title = title;
     }
-
     public String getDescription() {
         return description;
     }
-
     public void setDescription(String description) {
         this.description = description;
     }
-
-    public Priority getPriority() {
+    public String getPriority() {
         return priority;
     }
-
-    public void setPriority(Priority priority) {
+    public void setPriority(String priority) {
         this.priority = priority;
     }
-
     public Instant getDeadline() {
         return deadline;
     }
-
     public void setDeadline(Instant deadline) {
         this.deadline = deadline;
     }
-
-    public Status getStatus() {
-        return status;
-    }
-
-    public void setStatus(Status status) {
+    public String getStatus() { return status;}
+    public void setStatus(String status) {
         this.status = status;
     }
-
     public String getAssignee() {
         return assignee;
     }
-
     public void setAssignee(String assignee) {
         this.assignee = assignee;
     }
-
     public String getCreatedBy() {
         return createdBy;
     }
-
     public void setCreatedBy(String createdBy) {
         this.createdBy = createdBy;
     }
-
     public Instant getCreatedAt() {
         return createdAt;
     }
-
     public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
-
     public Instant getUpdatedAt() { return updatedAt; }
-
     public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }
+
 }
