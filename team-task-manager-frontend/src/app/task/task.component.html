@@ -1,0 +1,102 @@
+<main class="container">
+    <h1>Task Manager</h1>
+
+    <form (ngSubmit)="saveTask()" class="task-form">
+        <input
+                name="title"
+                [(ngModel)]="form.title"
+                placeholder="Task title"
+                required
+        />
+
+        <input
+                name="description"
+                [(ngModel)]="form.description"
+                placeholder="Description (optional)"
+        />
+
+        <label class="checkbox">
+            <input name="completed" type="checkbox" [(ngModel)]="form.completed" />
+            Completed
+        </label>
+
+        <div class="actions">
+            <button type="submit" [disabled]="!form.title.trim()">
+                {{ editingId === null ? 'Add task' : 'Save changes' }}
+            </button>
+            @if (editingId !== null) {
+            <button type="button" class="secondary" (click)="cancelEdit()">
+                Cancel
+            </button>
+            }
+        </div>
+    </form>
+
+    @if (error) {
+    <p class="error">{{ error }}</p>
+    }
+
+    @if (loading) {
+    <p>Loading tasks…</p>
+    } @else if (tasks.length === 0) {
+    <p>No tasks yet. Add one above.</p>
+    } @else {
+    <ul class="task-list">
+        @for (task of tasks; track task.id) {
+        <li>
+            <div>
+                <strong [class.done]="task.completed">{{ task.title }}</strong>
+                @if (task.description) {
+                <p>{{ task.description }}</p>
+                }
+                <small>{{ task.completed ? 'Completed' : 'Open' }}</small>
+            </div>
+            <div class="actions">
+                <button type="button" class="secondary" (click)="editTask(task)">
+                    Edit
+                </button>
+                <button type="button" class="danger" (click)="removeTask(task.id)">
+                    Delete
+                </button>
+            </div>
+        </li>
+        }
+    </ul>
+    }
+</main>
+
+
+<!--<main>-->
+<!--    <div if="{successMessage}" class="alert alert-success" text="{successMessage}"></div>-->
+<!--    <div if="{errorMessage}" class="alert alert-error" text="{errorMessage}"></div>-->
+
+<!--    <div class="toolbar">-->
+<!--        <h1 style="margin:0;">Tasks</h1>-->
+<!--        <form action="/tasks" method="get">-->
+<!--            <select name="status" onchange="this.form.submit()">-->
+<!--                <option value="" selected="">All statuses</option>-->
+<!--                <option value="TODO" selected="${selectedStatus == 'TODO'}">TODO</option>-->
+<!--                <option value="IN_PROGRESS" selected="${selectedStatus == 'IN_PROGRESS'}">IN_PROGRESS</option>-->
+<!--                <option value="BLOCKED" selected="${selectedStatus == 'BLOCKED'}">BLOCKED</option>-->
+<!--                <option value="DONE" selected="${selectedStatus == 'DONE'}">DONE</option>-->
+<!--            </select>-->
+<!--        </form>-->
+<!--    </div>-->
+
+<!--    <div if="{tasks}" class="empty-state">-->
+<!--        <p>No Tasks yet.</p>-->
+<!--        <a class="btn btn-primary" href="/tasks}">Create Task</a>-->
+<!--    </div>-->
+
+<!--    <div class="product-grid">-->
+<!--        <a class="product-card" id="'tasks-' + {p.id}" href="/tasks">-->
+<!--            <span id="'status-' + {p.id}" class="{p.statusBadgeClass}" text="${p.status}">STATUS</span>-->
+<!--            <h3 text="{p.name}">Title</h3>-->
+<!--            <div class="task-sdescription" text="'Description: ' + {p.sku}">Description</div>-->
+<!--            <div class="task-priority">-->
+<!--                <span id="'task-' + {p.id}" text="{p.currency} + ' ' + ${#numbers.formatDecimal(p.price, 1, 2)}">Priority</span>-->
+<!--            </div>-->
+<!--            <div class="task-status">Status</div>-->
+<!--        </a>-->
+<!--    </div>-->
+<!--</main>-->
