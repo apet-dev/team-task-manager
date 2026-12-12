@@ -6,9 +6,17 @@
 
 # Comments
 ## NOTE
-- The initial implementation of the comments for the backend are available at: 
+- The initial backend implementation and the commits are available at: 
 ```bash
 https://github.com/apet-dev/team-task-manager-first.git
+```
+- The rest of the commits for backend are at:
+```bash
+https://github.com/apet-dev/team-task-manager-service.git
+```
+- Moreover the commits for frontend are available at:
+```bash
+https://github.com/apet-dev/team-task-manager-frontend.git
 ```
 - Follow the instruction bellow to download the project
 # Download SourceCode
@@ -82,6 +90,7 @@ URL: http://localhost:8080/admin
 4) Creating Users
 - Users are created inside a realm. First select your app’s realm "ttm_realm" from the upper-left realm menu, must—not be master then:
 - Open Users and click Create new user (or Add user, depending on the Keycloak version). 
+- Click Credentials tab
 - Enter a username, leave the account enabled, and click Save. 
 - Open new user’s Credentials tab and set a password. 
 - Turn Temporary off if you don’t want them be forced to change it at first login. 
